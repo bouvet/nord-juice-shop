@@ -1,4 +1,4 @@
-name: Deploy CTF services on Azure Kubernetes Service
+name: Configure the CTFd instance
 on:
   workflow_dispatch:
     inputs:
