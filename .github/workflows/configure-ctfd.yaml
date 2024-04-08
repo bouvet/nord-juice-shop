@@ -29,6 +29,9 @@ jobs:
     name: Configure CTFd
     runs-on: ubuntu-latest
     environment: ${{ inputs.ENVIRONMENT }}
+    env:
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_DNS_NAME: ${{ vars.AZURE_DNS_NAME }}
     steps:
       - name: Run az login
         uses: azure/login@v1
@@ -60,6 +63,8 @@ jobs:
       - name: Configure the CTFd instance
         env:
           CTF_KEY: ${{ secrets.CTF_KEY }}
+          COOKIE_SECRET: ${{ secrets.COOKIE_SECRET }}
+          CTFD_SECRET_KEY: ${{ secrets.CTFD_SECRET_KEY }}
           JUICE_FQDN: ${{ vars.JUICE_FQDN }}
           CTFD_ADMIN_PASSWORD: ${{ secrets.CTFD_ADMIN_PASSWORD }}
           CTF_NAME: ${{ vars.CTF_NAME }}
