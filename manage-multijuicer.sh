@@ -13,6 +13,8 @@ COOKIE_SECRET="${COOKIE_SECRET:?Missing required environment variable.}"
 CTFD_SECRET_KEY="${CTFD_SECRET_KEY:?Missing required environment variable.}"
 # FQDN (Fully Qualified Domain Name) at which the setup is accessible (used for TLS)
 JUICE_FQDN="${JUICE_FQDN:?Missing required environment variable.}"
+# Email address to receive TLS certificate expiration notices from LetsEncrypt (required, must use a valid domain)
+TLS_CERT_EMAIL="${TLS_CERT_EMAIL:?Missing required environment variable.}"
 
 ### Default variables ###
 ## MultiJuicer / JuiceShop
