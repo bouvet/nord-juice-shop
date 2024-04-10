@@ -187,7 +187,7 @@ function create_tunnel_to_pod() {
     failure "ERROR: In order to import the challenges from juice-shop, an instance of juice-shop must be running."
     fatal "Please navigate to the multi-juicer instance and create a new team to deploy a new instance, then re-run this script once the instance is ready."
   fi
-  (kubectl port-forward "$POD_NAME" "$_PORT_LOCAL:3000" &> /dev/null)&
+  (kubectl port-forward "$POD_NAME" "$_PORT_LOCAL:3000")&
   echo $! > "$_PIDFILE_PATH"
 }
 
