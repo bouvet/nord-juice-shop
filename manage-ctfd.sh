@@ -6,7 +6,7 @@ SCRIPT_NAME=$(basename "$0")
 ### Required variables ###
 # Key used to generate the challenge flags. Should be rotated between CTF-events
 CTF_KEY="${CTF_KEY:?Missing required environment variable.}"
-# FQDN (Fully Qualified Domain Name) at which the setup is accessible
+# FQDN (Fully Qualified Domain Name) at which the setup is accessible (used for TLS and routing)
 JUICE_FQDN="${JUICE_FQDN:?Missing required environment variable.}"
 # Password for the CTFd admin user (CTFD_ADMIN_USERNAME)
 CTFD_ADMIN_PASSWORD="${CTFD_ADMIN_PASSWORD:?Missing required environment variable}"
@@ -61,16 +61,25 @@ if ! command -v "$_JUICESHOP_CLI_BINARY" &> /dev/null; then
   exit 1
 fi
 __REQUIRED_BINARIES=(
-    "kubectl"
-    "curl"
-    "jq"
+  "kubectl"
+  "curl"
+  "jq"
 )
 # Check that all required binaries are present
 for __REQ_PKG in "${__REQUIRED_BINARIES[@]}"; do
-    if ! which "$__REQ_PKG" &> /dev/null ; then
-        echo "ERROR: Missing required package '$__REQ_PKG'"
-        exit 1
-    fi
+  if ! which "$__REQ_PKG" &> /dev/null ; then
+    echo "ERROR: Missing required package '$__REQ_PKG'"
+    exit 1
+  fi
+done
+__REQ_BASH_UTILS=(
+  "mapfile"
+)
+for __REQ_UTIL in "${__REQ_BASH_UTILS[@]}"; do
+  if ! command -v "$__REQ_UTIL" &> /dev/null; then
+    echo "ERROR: Missing bash utility '$__REQ_UTIL'. Please upgrade bash before proceeding."
+    exit 1
+  fi
 done
 
 # Variables
