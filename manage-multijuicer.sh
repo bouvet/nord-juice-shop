@@ -134,6 +134,8 @@ __MONITORING_ENABLED="true"
 if [ "$MANAGE_MONITORING" -eq 0 ]; then
     __MONITORING_ENABLED="false"
 fi
+# Name for the TLS secret
+JUICE_TLS_SECRET_NAME=juice-tls-secret
 
 # Container Registry vars
 K8S_CONTAINER_REGISTRY="registry.k8s.io"
@@ -257,6 +259,15 @@ function apply_ingress() {
     < ingress.yaml envsubst | kubectl apply -f -
 }
 
+function wait_for_tls_cert() {
+  # Wait for juice-tls-secret to be ready...
+  info "Waiting for TLS (HTTPS) certificate to be ready..."
+  # Wait for certificate creation
+  sleep 2
+  # Wait for Ready condition
+  kubectl wait certificate --for=condition=Ready --timeout=120s "$JUICE_TLS_SECRET_NAME"
+}
+
 function deploy_monitoring() {
     info "Deploying monitoring services"
     # Add the helm repository for prometheus
@@ -376,6 +387,7 @@ function up() {
     deploy_cert_manager && success
     apply_cluster_issuer && success
     apply_ingress && success
+    wait_for_tls_cert && success
     info "DONE"
 }
 

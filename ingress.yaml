@@ -10,7 +10,7 @@ spec:
   tls:
   - hosts:
     - $JUICE_FQDN
-    secretName: juice-tls-secret
+    secretName: $JUICE_TLS_SECRET_NAME
   rules:
   - host: $JUICE_FQDN
     http:
